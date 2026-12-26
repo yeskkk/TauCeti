@@ -9,21 +9,29 @@ public import Mathlib.Data.Set.Monotone
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Cell
 
+import Mathlib.Tactic.TypeStar
+
 /-!
 # Maps of abstract simplicial complexes
 
-This file bundles simplicial maps between pre-abstract simplicial complexes. A simplicial map is
-a map of ambient vertex types which sends every face to a face. The file supplies the identity,
-composition, restriction to subcomplexes, and extension to a larger complex, together with the
-connection to Mathlib's image complex `PreAbstractSimplicialComplex.map`. A simplicial map
-injective on the vertices of a cell sends it to an image cell of the same dimension
-(`AbstractSimplicialComplex.RealizationCell.map`); when the map is also increasing on those
-vertices, it carries the increasing enumeration and the deleted-vertex faces of the cell to those
-of the image cell.
+A simplicial map is a map of ambient vertex types which sends every face to a face. The file
+supplies the identity, composition, restriction to subcomplexes, and extension to a larger
+complex, together with the connection to Mathlib's image complex
+`PreAbstractSimplicialComplex.map`. A simplicial map that is increasing on the vertices of
+a cell carries its increasing enumeration and deleted-vertex faces to those of the image cell.
 
 These maps are basic infrastructure for subdivision and geometric realization. We work with
 `PreAbstractSimplicialComplex`, since constructions such as links and elementary collapses
 naturally change the set of vertices represented by singleton faces.
+
+## Main declarations
+
+* `PreAbstractSimplicialComplex.SimplicialMap` is the bundled type of simplicial maps.
+* `TauCeti.PreAbstractSimplicialComplex.SimplicialMap.vertexEquiv` gives the equivalence of
+  ambient vertex types induced by inverse simplicial maps. The lemmas `vertexEquiv_apply` and
+  `vertexEquiv_symm_apply` evaluate the forward and inverse maps.
+* `AbstractSimplicialComplex.RealizationCell.map` sends a cell to an image cell of the same
+  dimension when the map is injective on its vertices.
 -/
 
 public section
@@ -198,6 +206,36 @@ end PreAbstractSimplicialComplex
 namespace TauCeti.PreAbstractSimplicialComplex.SimplicialMap
 
 variable {α β γ : Type*}
+
+section Vertices
+
+variable [DecidableEq α] [DecidableEq β]
+
+variable {K : _root_.PreAbstractSimplicialComplex α} {L : _root_.PreAbstractSimplicialComplex β}
+  (f : _root_.PreAbstractSimplicialComplex.SimplicialMap K L)
+  (g : _root_.PreAbstractSimplicialComplex.SimplicialMap L K)
+  (hgf : g.comp f = _root_.PreAbstractSimplicialComplex.SimplicialMap.id K)
+  (hfg : f.comp g = _root_.PreAbstractSimplicialComplex.SimplicialMap.id L)
+
+/-- Mutually inverse simplicial maps give an equivalence of the ambient vertex types. -/
+def vertexEquiv : α ≃ β where
+  toFun := f
+  invFun := g
+  left_inv x := by simpa using DFunLike.congr_fun hgf x
+  right_inv x := by simpa using DFunLike.congr_fun hfg x
+
+/-- The forward vertex equivalence evaluates to the forward simplicial map. -/
+@[simp]
+theorem vertexEquiv_apply (x : α) : vertexEquiv f g hgf hfg x = f x :=
+  (rfl)
+
+/-- The inverse vertex equivalence evaluates to the inverse simplicial map. -/
+@[simp]
+theorem vertexEquiv_symm_apply (x : β) : (vertexEquiv f g hgf hfg).symm x = g x :=
+  (rfl)
+
+end Vertices
+
 variable {K : _root_.PreAbstractSimplicialComplex α}
 variable {L : _root_.PreAbstractSimplicialComplex β}
 variable {M : _root_.PreAbstractSimplicialComplex γ}

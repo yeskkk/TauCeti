@@ -9,6 +9,7 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback.Isotop
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Topology
 import Mathlib.Tactic.TypeStar
+import TauCeti.Geometry.Diffeomorphism.Topology
 import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Orientation
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback.Topology
 
@@ -148,8 +149,10 @@ theorem isOpenQuotientMap_almostComplexIsotopyQuotientMk (hcover : ∀ x, ∃ i,
     · rintro ⟨J, hJ, hJK⟩
       obtain ⟨f, hf, h⟩ := ModelWithCorners.almostComplexIsotopySetoid_r_iff.mp
         ((I.almostComplexIsotopySetoid M).symm hJK)
+      have hf' : SmoothAmbientIsotopic f.toContMDiffMap ContMDiffMap.id := by
+        simpa only [Diffeomorph.toContMDiffMap_refl] using hf
       have hJo : J.IsOrientationCompatible o :=
-        h ▸ K.prop.pullback f (hf.isOrientationPreservingAt o)
+        h ▸ K.prop.pullback f (hf'.isOrientationPreservingAt (by simp) o)
       exact ⟨⟨J, hJo⟩, hJ, hJK⟩
   rw [hSat]
   exact (hq.isOpenMap V hV).preimage (hq.continuous.comp continuous_subtypeVal)

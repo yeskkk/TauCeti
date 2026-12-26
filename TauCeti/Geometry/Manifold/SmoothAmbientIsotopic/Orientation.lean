@@ -9,12 +9,13 @@ public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Basic
 import Mathlib.Tactic.TypeStar
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Orientation
+import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 
 /-!
 # Orientation preservation under smooth ambient isotopy
 
-A smooth self-diffeomorphism ambient isotopic to the identity preserves every orientation of
-its manifold.
+For `1 ≤ n`, a `C^n` self-map of a `C^n` manifold that is ambient isotopic to the identity
+through a `C^n` diffeotopy preserves every orientation of the manifold.
 -/
 
 public section
@@ -25,18 +26,21 @@ namespace TauCeti.SmoothAmbientIsotopic
 
 variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [Fintype ι]
+  [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M] [Fintype ι]
 
-/-- A smooth self-diffeomorphism smoothly ambient isotopic to the identity preserves the
-orientation at every point. -/
-theorem isOrientationPreservingAt {f : M ≃ₘ⟮I, I⟯ M}
-    (hf : SmoothAmbientIsotopic f.toContMDiffMap (Diffeomorph.refl I M ∞).toContMDiffMap)
-    (o : Manifold.Orientation I M ι) (x : M) : o.IsOrientationPreservingAt o f x := by
+/-- A `C^n` self-map ambient isotopic to the identity through a `C^n` diffeotopy preserves the
+orientation at every point when `1 ≤ n`. -/
+theorem isOrientationPreservingAt {f : C^n⟮I, M; I, M⟯}
+    (hf : SmoothAmbientIsotopic f ContMDiffMap.id) (hn : 1 ≤ n)
+    (o : Manifold.Orientation I M ι) (x : M) :
+    let : IsManifold I 1 M := .of_le hn
+    o.IsOrientationPreservingAt o f x := by
+  let : IsManifold I 1 M := .of_le hn
   obtain ⟨Φ, hΦ⟩ := smoothAmbientIsotopic_def.mp hf.symm
-  have hfinal : ⇑Φ.final = f := funext fun y ↦ by
-    simpa only [ContMDiffMap.comp_apply, Diffeomorph.coe_coe, Diffeomorph.coe_refl, id_eq] using
-      DFunLike.congr_fun hΦ y
+  have hfinal : ⇑Φ.final = f := by
+    simpa only [ContMDiffMap.coe_comp, ContMDiffMap.coe_id, Diffeomorph.coe_coe,
+      Function.comp_id] using congrArg DFunLike.coe hΦ
   rw [← hfinal]
-  exact Φ.isOrientationPreservingAt_final (by simp) o x
+  exact Φ.isOrientationPreservingAt_final hn o x
 
 end TauCeti.SmoothAmbientIsotopic

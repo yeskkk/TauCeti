@@ -42,10 +42,11 @@ removed from a compact triangulated space when computing the homotopy type of th
 * `AbstractSimplicialComplex.exists_homeomorph_subset_range_vertex`: every point of a finite set
   of points of a finite polyhedron is a vertex of some triangulation of it, which keeps the old
   vertices and is a combinatorial manifold whenever the original complex is one.
-* `AbstractSimplicialComplex.exists_homeomorph_vertex_eq_preserving_boundary`: a point of a
-  finite combinatorial manifold is the image of a vertex of a finite triangulation of the same
-  dimension, and the new vertex lies on the combinatorial boundary exactly when the support of
-  the point lies on the original combinatorial boundary.
+* `AbstractSimplicialComplex.exists_homeomorph_vertex_eq_and_singleton_mem_manifoldBoundary_iff`
+  places a given point of a finite combinatorial manifold at a vertex of a homeomorphic finite
+  combinatorial manifold of the same dimension. The singleton of the chosen vertex belongs to the
+  new combinatorial boundary if and only if the point's barycentric support belongs to the
+  original combinatorial boundary.
 
 ## References
 
@@ -198,10 +199,10 @@ private theorem exists_homeomorph_vertex_eq [Finite ι] {X : Type*} [Topological
       fun _ hn => ⟨hn, by rw [hi]⟩⟩
 
 /-- A point `x` of a finite combinatorial `n`-manifold `K` is the image of a vertex `v` under a
-homeomorphism from the realization of a finite combinatorial `n`-manifold `L`. The vertex `v`
-belongs to the combinatorial boundary of `L` exactly when the support of `x` belongs to the
-combinatorial boundary of `K`. -/
-theorem exists_homeomorph_vertex_eq_preserving_boundary [Finite ι]
+homeomorphism from the realization of a finite combinatorial `n`-manifold `L`. The singleton
+`{v}` belongs to the combinatorial boundary of `L` if and only if the barycentric support of `x`
+belongs to the combinatorial boundary of `K`. -/
+theorem exists_homeomorph_vertex_eq_and_singleton_mem_manifoldBoundary_iff [Finite ι]
     (K : AbstractSimplicialComplex ι) {n : ℕ}
     (hK : IsCombinatorialManifold K.toPreAbstractSimplicialComplex n) (x : Realization K) :
     ∃ (κ : Type u) (_ : Finite κ) (L : AbstractSimplicialComplex κ) (v : κ)

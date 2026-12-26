@@ -10,7 +10,6 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.
 public import TauCeti.AlgebraicTopology.SimplicialComplex.FaceAdjacency
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Tactic.Positivity.Finset
 import Mathlib.Tactic.TypeStar
 import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Link
 import TauCeti.AlgebraicTopology.SimplicialComplex.CombinatorialManifold.Pure
